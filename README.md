@@ -1,4 +1,4 @@
-# AKCSSC 2026 - React Website
+# AKCSSC 2026
 
 A modern React application converted from `AKCSSC 2026 _ All Kerala Computer Society Student Convention (4).html`. It replicates the design, typography, animations, interactive components, and visual identity with 100% precision while providing a clean, modular structure and centralized content management.
 
