@@ -1300,10 +1300,15 @@ footer li a:hover {
 }
 
 .logo-img {
-    height: 34px;
+    height: 44px;
     width: auto;
     object-fit: contain;
     display: block;
+    transition: transform .2s ease;
+}
+
+.logo:hover .logo-img {
+    transform: scale(1.04);
 }
 
 footer .logo .wm {
