@@ -1,0 +1,216 @@
+import logoMBITS from '../assets/logos/IEEESBMBITS.jpg';
+import logoIEEE from '../assets/logos/IEEE.png';
+import logoCSKS from '../assets/logos/IEEECSKS.png';
+import logoAKCSSC from '../assets/logos/AKCSSC.webp';
+import photoAbout from '../assets/images/akcssc2.webp';
+import photoChapter from '../assets/images/csks1.webp';
+
+/**
+ * Centralized content configuration for AKCSSC 2026
+ * Easily update text, dates, pricing, links, gallery items, and host details here.
+ */
+export const siteContent = {
+  navigation: {
+    logo: {
+      src: logoAKCSSC,
+      alt: "AKCSSC 2026",
+      ariaLabel: "AKCSSC 2026",
+      href: "#home"
+    },
+    links: [
+      { label: "Home", href: "#home" },
+      { label: "About", href: "#about" },
+      { label: "Register", href: "#register" },
+      { label: "Gallery", href: "#gallery" }
+    ],
+    ctaButton: {
+      label: "Register",
+      href: "#register"
+    }
+  },
+
+  hero: {
+    ghostText: "2026",
+    partners: [
+      { text: "IEEE Computer Society\nKerala Chapter" },
+      { text: "80th Anniversary\nCelebration" },
+      { text: "IEEE" }
+    ],
+    subtitle: {
+      title: "All Kerala Computer Society\nStudent Convention",
+      year: "2026"
+    },
+    ticketBadge: {
+      dateTag: "_dates",
+      dates: "DEC 20 – 22",
+      hostTag: "_our.host",
+      hostVenue: "MBITS, Kothamangalam"
+    },
+    countdown: {
+      targetDate: "2026-12-20T09:00:00+05:30",
+      ariaLabel: "Countdown to December 20, 2026"
+    },
+    ctaButtons: [
+      { label: "Register Now", href: "#register", className: "btn" },
+      { label: "_read.more", href: "#about", className: "ghostbtn" }
+    ]
+  },
+
+  about: {
+    tag: "_about.akcssc",
+    headingText: "About ",
+    photo: photoAbout,
+    photoLabel: "AKCSSC group photo",
+    thematicDays: ["Resonate", "Ignite", "Legacy"],
+    calendar: {
+      month: "DECEMBER",
+      daysOfWeek: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"],
+      startDay: 13,
+      endDay: 31,
+      ariaLabel: "December 2026 calendar, 20 to 22 highlighted",
+      defaultDayInfo: "_click.a.date"
+    }
+  },
+
+  chapter: {
+    crossStyle: { top: "110px", right: "6%" },
+    tag: "_about.chapter",
+    heading: "About IEEE Computer Society Kerala Chapter",
+    photo: photoChapter,
+    photoLabel: "IEEE Computer Society Kerala Chapter photo",
+    paragraphs: [
+      "The IEEE Computer Society Kerala Chapter, founded in 1985, has grown from a small group of passionate computer science enthusiasts into the largest Computer Society Chapter in the world, with 48 active Student Branch Chapters and over 2,400 members. It continues to empower and connect its community through learning, collaboration, and leadership. Major initiatives such as the All Kerala Computer Society Student Convention (AKCSSC) and the All India Computer Society Student and Young Professional Congress (AICSSYC-23) have played a key role in strengthening this ecosystem.",
+      "Its consistent efforts have earned notable recognitions, including the IEEE Computer Society Outstanding Chapter Award (2018), the Early Career Professionals Engagement Award (2022), and the IEEE Kerala Section Outstanding Large Society Chapter Award (2023). These achievements reflect the dedication of the volunteers whose ideas, hard work, and teamwork have shaped the Chapter’s supportive community."
+    ]
+  },
+
+  host: {
+    tag: "_our.host",
+    heading: "Meet our ",
+    srHost: "host",
+    imageAriaLabel: "HOST: MBITS campus building, Kothamangalam",
+    campus: {
+      main: "MBITS",
+      city: "KOTHAMANGALAM"
+    },
+    paragraphs: [
+      "The IEEE Student Branch at Mar Baselios Institute of Technology and Science (MBITS), Kothamangalam is a vibrant and committed community dedicated to promoting technical excellence, leadership, and innovation among students. Through a wide array of events, workshops, and competitions, the branch continually empowers learners in programming, emerging technologies, and essential professional skills.",
+      "IEEE SB MBITS proudly hosts AKCSSC 2026, uniting students across Kerala to learn, collaborate, and envision the future of technology."
+    ]
+  },
+
+  tickets: {
+    tag: "_tickets",
+    heading: "Ticket",
+    tiers: [
+      {
+        title: "IEEE Member",
+        price: "₹1250",
+        numericPrice: 1250,
+        features: [
+          "Sessions and Talks",
+          "Goodies",
+          "Food",
+          "Networking Opportunity",
+          "Culturals",
+          "Trekking"
+        ],
+        btnText: "Register",
+        href: "#"
+      },
+      {
+        title: "IEEE CS Member",
+        price: "₹1100",
+        numericPrice: 1100,
+        features: [
+          "Sessions and Talks",
+          "Goodies",
+          "Food",
+          "Networking Opportunity",
+          "Culturals",
+          "Trekking"
+        ],
+        btnText: "Register",
+        href: "#"
+      },
+      {
+        title: "Non-IEEE Member",
+        price: "₹1400",
+        numericPrice: 1400,
+        features: [
+          "Sessions and Talks",
+          "Goodies",
+          "Food",
+          "Networking Opportunity",
+          "Culturals",
+          "Trekking"
+        ],
+        btnText: "Register",
+        href: "#"
+      }
+    ]
+  },
+
+  poweredBy: {
+    tag: "_powered.by",
+    heading: "Powered by",
+    chips: [
+      {
+        title: "IEEE Student Branch MBITS",
+        logo: logoMBITS,
+        alt: "IEEE Student Branch MBITS"
+      },
+      {
+        title: "IEEE",
+        logo: logoIEEE,
+        alt: "IEEE"
+      },
+      {
+        title: "IEEE Computer Society Kerala Chapter",
+        sub: "80th Anniversary",
+        logo: logoCSKS,
+        className: "chip-logo-lg",
+        alt: "IEEE Computer Society Kerala Chapter · 80th Anniversary"
+      }
+    ]
+  },
+
+  gallery: {
+    tag: "_gallery",
+    heading: "Gallery",
+    panels: [
+      { className: "gp p1", label: "_awards", ariaLabel: "AKCSSC gallery photo 1" },
+      { className: "gp p2", label: "_akcssc", ariaLabel: "AKCSSC gallery photo 2" },
+      { className: "gp p3", label: "_events", ariaLabel: "AKCSSC gallery photo 3" },
+      { className: "gp p4", label: "_on.stage", ariaLabel: "AKCSSC gallery photo 4" },
+      { className: "gp p5", label: "_group", ariaLabel: "AKCSSC gallery photo 5" },
+      { className: "gp p6", label: "_group", ariaLabel: "AKCSSC gallery photo 6" }
+    ]
+  },
+
+  footer: {
+    logo: {
+      src: logoAKCSSC,
+      alt: "AKCSSC 2026",
+      ariaLabel: "AKCSSC 2026",
+      year: "2026"
+    },
+    socialLinks: [
+      { name: "Facebook", code: "f", href: "#" },
+      { name: "Instagram", code: "ig", href: "#" },
+      { name: "Twitter", code: "x", href: "#" },
+      { name: "LinkedIn", code: "in", href: "#" }
+    ],
+    finePrint: [
+      "Privacy Policy | © 2026 IEEE CSKS",
+      "Design by Web Team of CSKS",
+      "cs.ieeekerala.org / ieeecsks"
+    ],
+    usefulLinksTitle: "Useful Links",
+    usefulLinks: [
+      { label: "IEEE", href: "#" },
+      { label: "IEEE Computer Society", href: "#" },
+      { label: "IEEE CS Kerala", href: "#" }
+    ]
+  }
+};

@@ -1,0 +1,32 @@
+import React from 'react';
+import Curtain from './components/Curtain';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Chapter from './components/Chapter';
+import Host from './components/Host';
+import Tickets from './components/Tickets';
+import PoweredBy from './components/PoweredBy';
+import Gallery from './components/Gallery';
+import Footer from './components/Footer';
+import { siteContent } from './data/content';
+import { useAnimeEffects } from './hooks/useAnimeEffects';
+
+export default function App() {
+  useAnimeEffects();
+
+  return (
+    <>
+      <Curtain />
+      <Navbar data={siteContent.navigation} />
+      <Hero data={siteContent.hero} />
+      <About data={siteContent.about} />
+      <Chapter data={siteContent.chapter} />
+      <Host data={siteContent.host} />
+      <Tickets data={siteContent.tickets} />
+      <PoweredBy data={siteContent.poweredBy} />
+      <Gallery data={siteContent.gallery} />
+      <Footer data={siteContent.footer} />
+    </>
+  );
+}
