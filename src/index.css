@@ -1073,6 +1073,10 @@ footer li a:hover {
 }
 
 @media(max-width:860px) {
+    .partners {
+        display: none;
+    }
+
     .links {
         display: none
     }
