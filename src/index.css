@@ -1498,7 +1498,8 @@ footer .logo .logo-img {
     transform-origin: 0 0;
     white-space: nowrap;
     opacity: 0;
-    will-change: transform
+    will-change: transform, opacity;
+    backface-visibility: hidden
 }
 
 #abh {

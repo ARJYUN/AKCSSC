@@ -15,23 +15,24 @@ export function useAnimeEffects() {
     const gh = $('.ghost')[0];
     const ls = $('.mark span');
 
-    function heroScroll() {
+    const isMobileView = () => !fine || window.innerWidth <= 860;
+
+    function applyHeroScroll(y) {
       if (!hs || !hw || !gh) return;
       const hh = hs.offsetHeight;
-      const y = window.scrollY;
       const p = Math.min(1, Math.max(0, y / hh));
       hs.style.visibility = y >= hh ? 'hidden' : 'visible';
       if (rm || y > hh) return;
-      hw.style.transform = 'translateY(' + (-p * 9) + 'vh) scale(' + (1 - p * 0.16) + ')';
-      hw.style.opacity = Math.max(0, 1 - p * 1.35);
-      hw.style.filter = 'blur(' + (p * 8).toFixed(1) + 'px)';
-      gh.style.transform = 'translateY(' + (-p * 18) + 'vh) scale(' + (1 + p * 0.5) + ')';
-      gh.style.opacity = Math.max(0, 1 - p * 1.6);
+      hw.style.transform = 'translate3d(0,' + (-p * 9).toFixed(3) + 'vh,0) scale(' + (1 - p * 0.16).toFixed(4) + ')';
+      hw.style.opacity = Math.max(0, 1 - p * 1.35).toFixed(4);
+      if (!isMobileView()) {
+        hw.style.filter = 'blur(' + (p * 8).toFixed(1) + 'px)';
+      } else if (hw.style.filter) {
+        hw.style.filter = '';
+      }
+      gh.style.transform = 'translate3d(0,' + (-p * 18).toFixed(3) + 'vh,0) scale(' + (1 + p * 0.5).toFixed(4) + ')';
+      gh.style.opacity = Math.max(0, 1 - p * 1.6).toFixed(4);
     }
-
-    window.addEventListener('scroll', heroScroll, { passive: true });
-    window.addEventListener('resize', heroScroll);
-    heroScroll();
 
     /* Hero wordmark travels down into the About heading, driven by scroll */
     const mk = $('.mark')[0];
@@ -48,30 +49,77 @@ export function useAnimeEffects() {
       const fs = $('span', fl);
 
       let M, T, O, S1 = 1;
+      let lastWidth = window.innerWidth;
+      let smoothY = window.scrollY;
+      let targetY = window.scrollY;
+      let rafId = null;
+      let lastTime = 0;
+
       const cl = (x) => Math.max(0, Math.min(1, x));
 
-      const fly = () => {
+      const renderFrame = (yNow, ySmoothed) => {
+        applyHeroScroll(ySmoothed);
         if (!M || !T || !O) return;
-        const y = window.scrollY;
-        const k = cl(y / S1);
+        const k = cl(ySmoothed / S1);
         const e = k * k * (3 - 2 * k);
         const s = 1 + (T.w / M.w - 1) * e;
-        const f = cl((k - 0.8) / 0.2);
+        const f = cl((k - 0.88) / 0.12);
         const px = M.l + (T.l - M.l) * e;
-        const py = M.t + ((T.t - y) - M.t) * e;
-        fl.style.transform = 'translate(' + (px - s * O.x).toFixed(1) + 'px,' + (py - s * O.y).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
-        fl.style.opacity = y > 1 ? 1 - f : 0;
-        mk.style.visibility = y > 1 ? 'hidden' : 'visible';
-        abw.style.opacity = f;
-        if (abt) abt.style.opacity = cl((k - 0.55) / 0.3);
+        const py = M.t + ((T.t - yNow) - M.t) * e;
+        fl.style.transform = 'translate3d(' + (px - s * O.x).toFixed(2) + 'px,' + (py - s * O.y).toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+        const showFlyer = yNow > 1 || ySmoothed > 0.5;
+        fl.style.opacity = showFlyer ? (1 - f).toFixed(4) : '0';
+        mk.style.visibility = showFlyer ? 'hidden' : 'visible';
+        abw.style.opacity = f.toFixed(4);
+        if (abt) abt.style.opacity = cl((k - 0.55) / 0.3).toFixed(4);
+      };
+
+      const tick = (now) => {
+        targetY = window.scrollY;
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+
+        if (isMobileView()) {
+          const factor = 1 - Math.exp(-16 * dt);
+          smoothY += (targetY - smoothY) * factor;
+          if (Math.abs(targetY - smoothY) < 0.25) {
+            smoothY = targetY;
+          }
+        } else {
+          smoothY = targetY;
+        }
+
+        renderFrame(targetY, smoothY);
+
+        if (Math.abs(targetY - smoothY) > 0.25) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+          lastTime = 0;
+        }
+      };
+
+      const onScroll = () => {
+        targetY = window.scrollY;
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(tick);
+        }
       };
 
       const meas = () => {
         if (!ls.length || !fs.length) return;
-        hw.style.transform = 'none';
-        hw.style.filter = 'none';
+        const prevHwTransform = hw ? hw.style.transform : '';
+        const prevHwFilter = hw ? hw.style.filter : '';
+        const prevMkVis = mk.style.visibility;
+        const prevFlTransform = fl.style.transform;
+
+        if (hw) {
+          hw.style.transform = 'none';
+          hw.style.filter = 'none';
+        }
         mk.style.visibility = 'visible';
         fl.style.transform = 'none';
+
         const a = ls[0].getBoundingClientRect();
         const b = ls[ls.length - 1].getBoundingClientRect();
         const c = abw.getBoundingClientRect();
@@ -80,30 +128,56 @@ export function useAnimeEffects() {
         T = { l: c.left, t: c.top + window.scrollY, w: c.width };
         O = { x: g.left, y: g.top };
         S1 = Math.max(300, T.t - window.innerHeight * 0.4);
-        heroScroll();
-        fly();
+
+        if (hw) {
+          hw.style.transform = prevHwTransform;
+          hw.style.filter = prevHwFilter;
+        }
+        mk.style.visibility = prevMkVis;
+        fl.style.transform = prevFlTransform;
+
+        smoothY = window.scrollY;
+        targetY = window.scrollY;
+        renderFrame(targetY, smoothY);
       };
 
-      window.addEventListener('scroll', fly, { passive: true });
-      window.addEventListener('resize', meas);
+      const onResize = () => {
+        const w = window.innerWidth;
+        if (isMobileView() && w === lastWidth) return;
+        lastWidth = w;
+        meas();
+      };
+
+      meas();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize);
       window.addEventListener('load', meas);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(meas);
       }
-      setTimeout(meas, 100);
+      const measTimer = setTimeout(meas, 100);
 
       cleanupFlyer = () => {
-        window.removeEventListener('scroll', fly);
-        window.removeEventListener('resize', meas);
+        clearTimeout(measTimer);
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
         window.removeEventListener('load', meas);
         if (fl.parentNode) fl.parentNode.removeChild(fl);
+      };
+    } else {
+      const simpleScroll = () => applyHeroScroll(window.scrollY);
+      window.addEventListener('scroll', simpleScroll, { passive: true });
+      window.addEventListener('resize', simpleScroll);
+      simpleScroll();
+      cleanupFlyer = () => {
+        window.removeEventListener('scroll', simpleScroll);
+        window.removeEventListener('resize', simpleScroll);
       };
     }
 
     if (rm) {
       return () => {
-        window.removeEventListener('scroll', heroScroll);
-        window.removeEventListener('resize', heroScroll);
         if (cleanupFlyer) cleanupFlyer();
       };
     }
@@ -348,8 +422,6 @@ export function useAnimeEffects() {
     }
 
     return () => {
-      window.removeEventListener('scroll', heroScroll);
-      window.removeEventListener('resize', heroScroll);
       if (cleanupFlyer) cleanupFlyer();
       observers.forEach((o) => o.disconnect());
     };
