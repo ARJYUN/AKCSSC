@@ -26,7 +26,7 @@ export default function Akcssc2025({ data }) {
           </div>
           <div className="copy">
             <p>
-              The <strong>All Kerala Computer Society Student Convention (AKCSSC) 2025</strong> marked the <strong>11th</strong> edition of the flagship event of the <strong>IEEE Computer Society Kerala Chapter</strong>, hosted by the <strong>IEEE Student Branch at Government Engineering College, Wayanad (GECW)</strong> from <strong>December 19 – 21, 2025</strong>. Coinciding with the <strong>40th anniversary</strong> of the IEEE CS Kerala Chapter, the convention brought together students and professionals across Kerala for keynote sessions, technical talks, hands-on workshops, networking, competitions, cultural events, and trekking across three thematic days:
+              The <strong>All Kerala Computer Society Student Convention (AKCSSC) 2025</strong> marked the <strong>11th</strong> edition of the flagship convention of the <strong>IEEE Computer Society Kerala Chapter</strong>, hosted by the <strong>IEEE Student Branch at Government Engineering College, Wayanad (GECW)</strong> from <strong>December 19 – 21, 2025</strong>. Coinciding with the <strong>40th anniversary</strong> of the IEEE CS Kerala Chapter, the convention brought together students and professionals across Kerala for keynote sessions, technical talks, hands-on workshops, networking, competitions, cultural events, and trekking across three thematic days:
             </p>
             <div className="days">
               {thematicDays.map((day) => (
