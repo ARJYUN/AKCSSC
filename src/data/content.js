@@ -65,7 +65,7 @@ export const siteContent = {
     headingText: "About ",
     photo: photoAbout,
     photoLabel: "AKCSSC group photo",
-    thematicDays: ["Resonate", "Ignite", "Legacy"],
+    thematicDays: ["Explore", "Elevate", "Endure"],
     calendar: {
       month: "DECEMBER",
       daysOfWeek: ["sun", "mon", "tue", "wed", "thu", "fri", "sat"],
@@ -199,21 +199,23 @@ export const siteContent = {
       ariaLabel: "AKCSSC 2026"
     },
     socialLinks: [
-      { name: "Facebook", code: "f", href: "#" },
-      { name: "Instagram", code: "ig", href: "#" },
-      { name: "Twitter", code: "x", href: "#" },
-      { name: "LinkedIn", code: "in", href: "#" }
+      { name: "Instagram", code: "ig", href: "https://www.instagram.com/ieeecsks" },
+      { name: "LinkedIn", code: "in", href: "https://www.linkedin.com/company/ieeecsks/" },
+      { name: "WhatsApp", code: "wa", href: "https://www.whatsapp.com/channel/0029VaKFZ0e0bIdpmuDApI2t" }
     ],
     finePrint: [
       "Privacy Policy | © 2026 IEEE CSKS",
-      "Design by Web Team of CSKS",
-      "cs.ieeekerala.org / ieeecsks"
+      "Designed and Developed by Web Masters CSKS",
+      [
+        { label: "cs.ieeekerala.org", href: "https://cs.ieeekerala.org" },
+        " / ieeecsks"
+      ]
     ],
     usefulLinksTitle: "Useful Links",
     usefulLinks: [
-      { label: "IEEE", href: "#" },
-      { label: "IEEE Computer Society", href: "#" },
-      { label: "IEEE CS Kerala", href: "#" }
+      { label: "IEEE", href: "https://www.ieee.org/" },
+      { label: "IEEE Computer Society", href: "https://www.computer.org/" },
+      { label: "IEEE CS Kerala", href: "https://cs.ieeekerala.org/" }
     ]
   }
 };

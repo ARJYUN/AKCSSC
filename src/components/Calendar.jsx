@@ -6,7 +6,7 @@ export default function Calendar({ data }) {
   const [selectedDay, setSelectedDay] = useState(null);
   const [infoText, setInfoText] = useState(defaultDayInfo || '_click.a.date');
 
-  const thematicNames = ['Resonate', 'Ignite', 'Legacy'];
+  const thematicNames = ['Explore', 'Elevate', 'Endure'];
 
   const days = [];
   for (let d = startDay; d <= endDay; d++) {
