@@ -1,0 +1,17 @@
+{
+  "name": "AKCSSC 2026 | All Kerala Computer Society Student Convention",
+  "short_name": "AKCSSC 2026",
+  "description": "12th edition of the flagship All Kerala Computer Society Student Convention by IEEE Computer Society Kerala Chapter, Dec 20–22, 2026 at MBITS, Kothamangalam.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#ff4f5e",
+  "icons": [
+    {
+      "src": "/akcssc-icon.webp",
+      "sizes": "5890x2730",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
