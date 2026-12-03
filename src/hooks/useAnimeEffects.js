@@ -280,7 +280,12 @@ export function useAnimeEffects() {
         scale: 1,
         delay: anime.stagger(45, { grid: [7, 3], from: 'center' }),
         duration: 700,
-        easing: 'easeOutBack'
+        easing: 'easeOutBack',
+        complete: () => {
+          cells.forEach((c) => {
+            c.style.transform = '';
+          });
+        }
       });
     }, 0.3);
 

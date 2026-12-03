@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 
 export default function Calendar({ data }) {
   const { month, daysOfWeek, startDay, endDay, ariaLabel, defaultDayInfo } = data;
   const [selectedDay, setSelectedDay] = useState(null);
   const [infoText, setInfoText] = useState(defaultDayInfo || '_click.a.date');
+  const infoRef = useRef(null);
+  const sliderRef = useRef(null);
+  const cellRefs = useRef({});
+  const hadSelectionRef = useRef(false);
 
   const thematicNames = ['Explore', 'Elevate', 'Endure'];
 
@@ -14,26 +18,68 @@ export default function Calendar({ data }) {
     days.push({ day: d, status });
   }
 
+  const positionSlider = useCallback((day, immediate = false) => {
+    const slider = sliderRef.current;
+    const cell = cellRefs.current[day];
+    if (!slider || !cell) return;
+
+    if (immediate) {
+      slider.style.transition = 'none';
+    }
+
+    slider.style.width = `${cell.offsetWidth}px`;
+    slider.style.height = `${cell.offsetHeight}px`;
+    slider.style.transform = `translate3d(${cell.offsetLeft}px, ${cell.offsetTop}px, 0)`;
+
+    if (immediate) {
+      void slider.offsetWidth;
+      slider.style.transition = '';
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selectedDay === null) return undefined;
+    const onResize = () => positionSlider(selectedDay, true);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [selectedDay, positionSlider]);
+
   const handleDayClick = (e, d, onIdx) => {
+    Object.values(cellRefs.current).forEach((el) => {
+      if (el) el.style.transform = '';
+    });
+
+    const prevDay = selectedDay;
+    const isFirstClick = !hadSelectionRef.current;
+    hadSelectionRef.current = true;
+
     setSelectedDay(d);
     setInfoText(`_day.0${onIdx + 1} // ${thematicNames[onIdx]}`);
 
-    const infoEl = document.querySelector('.dayinfo');
-    if (infoEl) {
+    positionSlider(d, isFirstClick);
+
+    if (infoRef.current) {
+      const dir = prevDay === null || d >= prevDay ? 16 : -16;
+      anime.remove(infoRef.current);
       anime({
-        targets: infoEl,
-        translateX: [-24, 0],
-        opacity: [0, 1],
-        duration: 600,
-        easing: 'easeOutExpo'
+        targets: infoRef.current,
+        translateX: [dir, 0],
+        opacity: [0.2, 1],
+        duration: 420,
+        easing: 'easeOutCubic'
       });
     }
-    anime({
-      targets: e.currentTarget,
-      scale: [1, 1.15, 1],
-      duration: 500,
-      easing: 'easeOutQuad'
-    });
+
+    const numSpan = e.currentTarget.querySelector('span');
+    if (numSpan) {
+      anime.remove(numSpan);
+      anime({
+        targets: numSpan,
+        scale: [0.9, 1],
+        duration: 320,
+        easing: 'easeOutCubic'
+      });
+    }
   };
 
   let onIndex = 0;
@@ -47,6 +93,11 @@ export default function Calendar({ data }) {
         ))}
       </div>
       <div className="grid" id="grid">
+        <span
+          ref={sliderRef}
+          className={`cal-slider ${selectedDay !== null ? 'show' : ''}`}
+          aria-hidden="true"
+        />
         {days.map(({ day, status }) => {
           if (status === 'on') {
             const currentOnIdx = onIndex++;
@@ -54,9 +105,13 @@ export default function Calendar({ data }) {
             return (
               <div
                 key={day}
+                ref={(el) => {
+                  if (el) cellRefs.current[day] = el;
+                }}
                 className={`on ${isSelected ? 'sel' : ''}`}
                 tabIndex={0}
                 role="button"
+                aria-pressed={isSelected}
                 onClick={(e) => handleDayClick(e, day, currentOnIdx)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -65,7 +120,7 @@ export default function Calendar({ data }) {
                   }
                 }}
               >
-                {day}
+                <span>{day}</span>
               </div>
             );
           }
@@ -76,7 +131,7 @@ export default function Calendar({ data }) {
           );
         })}
       </div>
-      <div className="dayinfo">{infoText}</div>
+      <div className="dayinfo" ref={infoRef}>{infoText}</div>
     </div>
   );
 }

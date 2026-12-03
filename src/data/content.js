@@ -121,7 +121,7 @@ export const siteContent = {
           "Trekking"
         ],
         btnText: "Register",
-        href: "#"
+        href: "https://netfyo.com/akcssc26"
       },
       {
         title: "IEEE CS Member",
@@ -136,7 +136,7 @@ export const siteContent = {
           "Trekking"
         ],
         btnText: "Register",
-        href: "#"
+        href: "https://netfyo.com/akcssc26"
       },
       {
         title: "Non-IEEE Member",
@@ -151,7 +151,7 @@ export const siteContent = {
           "Trekking"
         ],
         btnText: "Register",
-        href: "#"
+        href: "https://netfyo.com/akcssc26"
       }
     ]
   },

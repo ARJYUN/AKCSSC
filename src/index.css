@@ -511,6 +511,8 @@ section.pad {
 }
 
 .grid {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     border-top: 1px solid var(--coral);
@@ -534,8 +536,40 @@ section.pad {
 }
 
 .grid .on {
-    background: var(--coral);
+    background: transparent;
     color: #fff
+}
+
+.grid .on::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--coral);
+    z-index: 0
+}
+
+.grid .on span {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    transition: color .3s cubic-bezier(.22, 1, .36, 1)
+}
+
+.cal-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #fff;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .28);
+    will-change: transform, width, height, opacity;
+    transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .42s cubic-bezier(.22, 1, .36, 1), height .42s cubic-bezier(.22, 1, .36, 1), opacity .25s ease
+}
+
+.cal-slider.show {
+    opacity: 1
 }
 
 .dow {
@@ -653,13 +687,14 @@ section.pad {
 }
 
 .chip {
+    position: relative;
     flex: 1 1 220px;
     min-height: 110px;
     display: grid;
     place-items: center;
     text-align: center;
     padding: 18px;
-    background: #141414;
+    background: rgba(255, 255, 255, .09);
     color: #fff;
     clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
     font-family: var(--wide);
@@ -669,9 +704,28 @@ section.pad {
     transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .25s ease
 }
 
+.chip::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background: #141414;
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    z-index: 0;
+    transition: background-color .25s ease
+}
+
+.chip > * {
+    position: relative;
+    z-index: 1
+}
+
 .chip:hover {
-    background: #1c1c1c;
+    background: rgba(255, 79, 94, .32);
     transform: translateY(-3px)
+}
+
+.chip:hover::before {
+    background: #1c1c1c
 }
 
 .chip em {
@@ -685,15 +739,10 @@ section.pad {
 }
 
 .chip.has-logo {
-    background: #141414;
     padding: 20px 28px;
     display: flex;
     align-items: center;
     justify-content: center
-}
-
-.chip.has-logo:hover {
-    background: #1c1c1c
 }
 
 .chip-logo {
@@ -1424,11 +1473,14 @@ footer li a:hover {
 }
 
 .grid .on {
-    cursor: pointer
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: color .3s cubic-bezier(.22, 1, .36, 1)
 }
 
 .grid .on.sel {
-    background: #fff;
     color: var(--coral)
 }
 
@@ -1436,7 +1488,8 @@ footer li a:hover {
     font-size: 14px;
     color: var(--coral);
     margin-top: 14px;
-    min-height: 1.7em
+    min-height: 1.7em;
+    will-change: transform, opacity
 }
 
 .tier.live {
