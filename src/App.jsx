@@ -3,6 +3,7 @@ import Curtain from './components/Curtain';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import Akcssc2025 from './components/Akcssc2025';
 import Chapter from './components/Chapter';
 import Host from './components/Host';
 import Tickets from './components/Tickets';
@@ -21,6 +22,7 @@ export default function App() {
       <Navbar data={siteContent.navigation} />
       <Hero data={siteContent.hero} />
       <About data={siteContent.about} />
+      <Akcssc2025 data={siteContent.akcssc2025} />
       <Chapter data={siteContent.chapter} />
       <Host data={siteContent.host} />
       <Tickets data={siteContent.tickets} />

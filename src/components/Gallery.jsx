@@ -7,8 +7,11 @@ const PANEL_FALLBACK_SRC = [
   galleryPhotos.p2,
   galleryPhotos.p3,
   galleryPhotos.p4,
-  galleryPhotos.grp,
-  galleryPhotos.grp
+  galleryPhotos.p5,
+  galleryPhotos.p6,
+  galleryPhotos.p7,
+  galleryPhotos.p8,
+  galleryPhotos.p9
 ];
 
 export default function Gallery({ data }) {
@@ -74,6 +77,7 @@ export default function Gallery({ data }) {
             <div
               key={idx}
               className={`${p.className} ${activeIdx === idx ? 'act' : ''}`}
+              style={p.src ? { backgroundImage: `url(${p.src})` } : undefined}
               tabIndex={0}
               role="button"
               aria-label={`View ${p.ariaLabel}`}
