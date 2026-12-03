@@ -206,7 +206,7 @@ export const siteContent = {
     ],
     finePrint: [
       "Privacy Policy | © 2026 IEEE CSKS",
-      "Designed and Developed by Web Masters CSKS",
+      "Developed by Web Masters CSKS",
       [
         { label: "cs.ieeekerala.org", href: "https://cs.ieeekerala.org" },
         " / ieeecsks"
