@@ -1,15 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { galleryPhotos } from '../assets/galleryImages';
-
-const PANEL_FALLBACK_SRC = [
-  galleryPhotos.p1,
-  galleryPhotos.p2,
-  galleryPhotos.p3,
-  galleryPhotos.p4,
-  galleryPhotos.grp,
-  galleryPhotos.grp
-];
 
 export default function Gallery({ data }) {
   const { tag, heading, panels } = data;
@@ -53,7 +43,7 @@ export default function Gallery({ data }) {
   }, [modalIdx]);
 
   const modalPanel = modalIdx !== null ? panels[modalIdx] : null;
-  const modalSrc = modalPanel ? (modalPanel.src || PANEL_FALLBACK_SRC[modalIdx] || galleryPhotos.grp) : '';
+  const modalSrc = modalPanel ? modalPanel.src : '';
 
   return (
     <section className="pad" id="gallery" style={{ paddingTop: '20px' }}>
@@ -74,6 +64,7 @@ export default function Gallery({ data }) {
             <div
               key={idx}
               className={`${p.className} ${activeIdx === idx ? 'act' : ''}`}
+              style={p.src ? { backgroundImage: `url(${p.src})` } : undefined}
               tabIndex={0}
               role="button"
               aria-label={`View ${p.ariaLabel}`}

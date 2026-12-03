@@ -4,7 +4,12 @@ import logoCSKS from '../assets/logos/IEEECSKS.png';
 import logoAKCSSC from '../assets/logos/AKCSSC.webp';
 import photoAbout from '../assets/images/akcssc2.webp';
 import photoChapter from '../assets/images/csks1.webp';
-import { galleryPhotos } from '../assets/galleryImages';
+import gallery1 from '../assets/gallery/1.webp';
+import gallery2 from '../assets/gallery/2.webp';
+import gallery3 from '../assets/gallery/3.webp';
+import gallery4 from '../assets/gallery/4.webp';
+import gallery5 from '../assets/gallery/5.webp';
+import gallery6 from '../assets/gallery/6.webp';
 
 /**
  * Centralized content configuration for AKCSSC 2026
@@ -184,12 +189,12 @@ export const siteContent = {
     tag: "_gallery",
     heading: "Gallery",
     panels: [
-      { className: "gp p1", src: galleryPhotos.p1, label: "_awards", ariaLabel: "AKCSSC gallery photo 1" },
-      { className: "gp p2", src: galleryPhotos.p2, label: "_akcssc", ariaLabel: "AKCSSC gallery photo 2" },
-      { className: "gp p3", src: galleryPhotos.p3, label: "_events", ariaLabel: "AKCSSC gallery photo 3" },
-      { className: "gp p4", src: galleryPhotos.p4, label: "_on.stage", ariaLabel: "AKCSSC gallery photo 4" },
-      { className: "gp p5", src: galleryPhotos.grp, label: "_group", ariaLabel: "AKCSSC gallery photo 5" },
-      { className: "gp p6", src: galleryPhotos.grp, label: "_group", ariaLabel: "AKCSSC gallery photo 6" }
+      { className: "gp p1", src: gallery1, label: "_awards", ariaLabel: "AKCSSC gallery photo 1" },
+      { className: "gp p2", src: gallery2, label: "_akcssc", ariaLabel: "AKCSSC gallery photo 2" },
+      { className: "gp p3", src: gallery3, label: "_events", ariaLabel: "AKCSSC gallery photo 3" },
+      { className: "gp p4", src: gallery4, label: "_on.stage", ariaLabel: "AKCSSC gallery photo 4" },
+      { className: "gp p5", src: gallery5, label: "_group", ariaLabel: "AKCSSC gallery photo 5" },
+      { className: "gp p6", src: gallery6, label: "_group", ariaLabel: "AKCSSC gallery photo 6" }
     ]
   },
 
