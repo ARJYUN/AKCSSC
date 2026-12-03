@@ -192,8 +192,7 @@ export const siteContent = {
     logo: {
       src: logoAKCSSC,
       alt: "AKCSSC 2026",
-      ariaLabel: "AKCSSC 2026",
-      year: "2026"
+      ariaLabel: "AKCSSC 2026"
     },
     socialLinks: [
       { name: "Facebook", code: "f", href: "#" },
