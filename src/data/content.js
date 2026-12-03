@@ -10,6 +10,10 @@ import photoChapter from '../assets/images/csks1.webp';
  * Easily update text, dates, pricing, links, gallery items, and host details here.
  */
 export const siteContent = {
+  preloader: {
+    subtitle: "ALL KERALA COMPUTER SOCIETY STUDENT CONVENTION"
+  },
+
   navigation: {
     logo: {
       src: logoAKCSSC,

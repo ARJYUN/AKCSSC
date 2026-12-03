@@ -17,7 +17,7 @@ export default function App() {
 
   return (
     <>
-      <Curtain />
+      <Curtain data={siteContent.preloader} />
       <Navbar data={siteContent.navigation} />
       <Hero data={siteContent.hero} />
       <About data={siteContent.about} />

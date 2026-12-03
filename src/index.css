@@ -1159,7 +1159,23 @@ footer li a:hover {
 }
 
 .curtain span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 1.8vw, 18px);
+    text-align: center;
+    padding: 0 20px;
     animation: cin .6s ease both
+}
+
+.curtain small {
+    font-family: var(--mono);
+    font-size: clamp(10px, 1.4vw, 16px);
+    font-weight: 700;
+    letter-spacing: .2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #141414
 }
 
 @keyframes cin {
