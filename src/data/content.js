@@ -12,7 +12,7 @@ import { galleryPhotos } from '../assets/galleryImages';
  */
 export const siteContent = {
   preloader: {
-    subtitle: "ALL KERALA COMPUTER SOCIETY STUDENT CONVENTION"
+    subtitle: "ALL KERALA COMPUTER SOCIETY\nSTUDENT CONVENTION"
   },
 
   navigation: {
