@@ -28,7 +28,7 @@ export default function About({ data }) {
           </div>
           <div className="copy">
             <p>
-              The <strong>All Kerala Computer Society Student Convention (AKCSSC) 2026</strong> marks the <strong>12th</strong> edition of the flagship event of the <strong>IEEE Computer Society Kerala Chapter</strong>. Organized annually, the convention serves as a platform for collaboration, learning, and innovation among students and professionals across the state. This year’s edition holds special significance as it celebrates the 80th anniversary of the IEEE Computer Society, reflecting its enduring legacy and continued commitment to advancing technological excellence and community growth. The event is structured across three thematic days:
+              The <strong>All Kerala Computer Society Student Convention (AKCSSC) 2026</strong> marks the <strong>12th</strong> edition of the flagship convention of the <strong>IEEE Computer Society Kerala Chapter</strong>. Organized annually, the convention serves as a platform for collaboration, learning, and innovation among students and professionals across the state. This year’s edition holds special significance as it celebrates the 80th anniversary of the IEEE Computer Society, reflecting its enduring legacy and continued commitment to advancing technological excellence and community growth. The event is structured across three thematic days:
             </p>
             <div className="days">
               {thematicDays.map((day) => (
