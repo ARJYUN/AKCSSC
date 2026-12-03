@@ -21,13 +21,15 @@ export default function App() {
       <Curtain data={siteContent.preloader} />
       <Navbar data={siteContent.navigation} />
       <Hero data={siteContent.hero} />
-      <About data={siteContent.about} />
-      <Akcssc2025 data={siteContent.akcssc2025} />
-      <Chapter data={siteContent.chapter} />
-      <Host data={siteContent.host} />
-      <Tickets data={siteContent.tickets} />
-      <PoweredBy data={siteContent.poweredBy} />
-      <Gallery data={siteContent.gallery} />
+      <main>
+        <About data={siteContent.about} />
+        <Akcssc2025 data={siteContent.akcssc2025} />
+        <Chapter data={siteContent.chapter} />
+        <Host data={siteContent.host} />
+        <Tickets data={siteContent.tickets} />
+        <PoweredBy data={siteContent.poweredBy} />
+        <Gallery data={siteContent.gallery} />
+      </main>
       <Footer data={siteContent.footer} />
     </>
   );

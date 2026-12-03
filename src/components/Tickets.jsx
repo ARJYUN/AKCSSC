@@ -1,4 +1,5 @@
 import React from 'react';
+import { externalLinkProps } from '../utils/links';
 
 export default function Tickets({ data }) {
   const { tag, heading, includesHeading, includes, tiers } = data;
@@ -21,7 +22,7 @@ export default function Tickets({ data }) {
             <article className="tier" key={index}>
               <h3>{tier.title}</h3>
               <p className="price">{tier.price}</p>
-              <a className="btn" href={tier.href}>
+              <a className="btn" href={tier.href} {...externalLinkProps(tier.href)}>
                 {tier.btnText}
               </a>
             </article>

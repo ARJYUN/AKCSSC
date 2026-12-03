@@ -1,5 +1,6 @@
 import React from 'react';
 import Countdown from './Countdown';
+import { externalLinkProps } from '../utils/links';
 
 export default function Hero({ data }) {
   const {
@@ -56,7 +57,7 @@ export default function Hero({ data }) {
         </div>
         <div className="cta-row">
           {ctaButtons.map((btn, i) => (
-            <a key={i} className={btn.className} href={btn.href}>
+            <a key={i} className={btn.className} href={btn.href} {...externalLinkProps(btn.href)}>
               {btn.label}
             </a>
           ))}

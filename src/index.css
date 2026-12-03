@@ -892,6 +892,7 @@ section.pad {
     background-color: #222;
     background-size: cover;
     background-repeat: no-repeat;
+    background-position: center;
     filter: grayscale(1) brightness(.9);
     clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
     transition: flex-grow .7s cubic-bezier(.2, .8, .2, 1), filter .5s
