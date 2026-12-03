@@ -165,14 +165,34 @@ nav .wrap {
 }
 
 .links a {
+    position: relative;
     color: var(--mute);
     padding: 6px 0;
-    border-bottom: 2px solid transparent
+    transition: color .25s ease
 }
 
-.links a:hover {
-    color: var(--ink);
-    border-color: var(--coral)
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1)
+}
+
+.links a:hover,
+.links a:focus-visible {
+    color: var(--ink)
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center
 }
 
 .btn {
