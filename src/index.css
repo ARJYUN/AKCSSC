@@ -769,6 +769,161 @@ section.pad {
     color: #141414
 }
 
+/* events */
+section.pad.events-sec {
+    padding: 20px 0 140px
+}
+
+.ev-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch
+}
+
+.ev-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg2);
+    border: 1px solid rgba(255, 255, 255, .12);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    transition: border-color .25s ease, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease
+}
+
+.ev-card:hover {
+    border-color: rgba(255, 79, 94, .55);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .45)
+}
+
+.ev-poster {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--bg2);
+    background-image: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 4px 4px;
+    border-bottom: 2px solid var(--coral);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 22px 22px
+}
+
+.ev-poster.has-poster {
+    padding: 0;
+    cursor: pointer
+}
+
+.ev-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1)
+}
+
+.ev-poster.has-poster:hover .ev-poster-img {
+    transform: scale(1.03)
+}
+
+.ev-poster-top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between
+}
+
+.ev-wm {
+    font-size: 15px;
+    position: relative;
+    z-index: 2
+}
+
+.ev-num {
+    position: absolute;
+    top: -10px;
+    right: -4px;
+    font-family: var(--disp);
+    font-size: clamp(72px, 7.2vw, 104px);
+    line-height: .82;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, .14);
+    user-select: none;
+    pointer-events: none;
+    z-index: 1
+}
+
+.ev-poster-bot {
+    position: relative;
+    z-index: 2;
+    margin-top: auto
+}
+
+.ev-poster-title {
+    font-family: 'Orbitron', var(--wide), sans-serif;
+    font-weight: 800;
+    font-size: clamp(14px, 1.4vw, 18px);
+    line-height: 1.15;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+    overflow-wrap: break-word
+}
+
+.ev-meta {
+    padding: 15px 16px 17px;
+    background-image: radial-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px);
+    background-size: 4px 4px;
+    display: flex;
+    flex-direction: column;
+    flex: 1
+}
+
+.ev-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 8px
+}
+
+.ev-type {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--coral)
+}
+
+.ev-idx {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: .08em;
+    color: rgba(255, 255, 255, .5)
+}
+
+.ev-meta h3 {
+    font-family: 'Orbitron', var(--wide), sans-serif;
+    font-weight: 800;
+    font-size: clamp(15px, 1.35vw, 18px);
+    line-height: 1.2;
+    letter-spacing: .02em;
+    color: #fff;
+    margin: 0 0 8px
+}
+
+.ev-desc {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: #b2b2b2;
+    margin: 0
+}
+
 /* powered */
 .pow {
     display: flex;
@@ -804,7 +959,7 @@ section.pad {
     transition: background-color .25s ease
 }
 
-.chip > * {
+.chip>* {
     position: relative;
     z-index: 1
 }
@@ -980,6 +1135,7 @@ section.pad {
     from {
         opacity: 0
     }
+
     to {
         opacity: 1
     }
@@ -1305,6 +1461,59 @@ footer li a:hover {
 
     .tier {
         padding: 26px 22px 24px
+    }
+
+    section.pad.events-sec {
+        padding: 10px 0 96px
+    }
+
+    .ev-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px
+    }
+
+    .ev-card {
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)
+    }
+
+    .ev-poster:not(.has-poster) {
+        padding: 12px 12px 14px
+    }
+
+    .ev-wm {
+        font-size: 11px
+    }
+
+    .ev-num {
+        font-size: clamp(54px, 16vw, 76px)
+    }
+
+    .ev-poster-title {
+        font-size: clamp(12px, 3.3vw, 16px)
+    }
+
+    .ev-meta {
+        padding: 11px 10px 13px
+    }
+
+    .ev-kicker {
+        margin-bottom: 6px
+    }
+
+    .ev-type,
+    .ev-idx {
+        font-size: 9.5px
+    }
+
+    .ev-meta h3 {
+        font-size: clamp(12px, 3.2vw, 15px);
+        margin-bottom: 6px
+    }
+
+    .ev-desc {
+        font-size: 10px;
+        line-height: 1.45;
+        margin: 0
     }
 
     .pow {

@@ -5,6 +5,9 @@ import logoAKCSSC from '../assets/logos/AKCSSC.webp';
 import photoAbout from '../assets/images/akcssc2.webp';
 import photoChapter from '../assets/images/csks-agm.png';
 import photoAkcssc2025 from '../assets/images/akcssc2025.avif';
+import eventPoster1 from '../assets/events/1.webp';
+import eventPoster2 from '../assets/events/2.webp';
+import eventPoster3 from '../assets/events/3.webp';
 import { galleryPhotos } from '../assets/galleryImages';
 
 /**
@@ -110,6 +113,37 @@ export const siteContent = {
     paragraphs: [
       "The IEEE Student Branch at Mar Baselios Institute of Technology and Science (MBITS), Kothamangalam is a vibrant and committed community dedicated to promoting technical excellence, leadership, and innovation among students. Through a wide array of events, workshops, and competitions, the branch continually empowers learners in programming, emerging technologies, and essential professional skills.",
       "IEEE SB MBITS proudly hosts AKCSSC 2026, uniting students across Kerala to learn, collaborate, and envision the future of technology."
+    ]
+  },
+
+  events: {
+    tag: "_events",
+    heading: "Events",
+    items: [
+      {
+        number: "01",
+        category: "_workshop",
+        title: "COSINE OF TRUTH",
+        description: "Hands-on session to build a Retrieval-Augmented Generation (RAG) system from scratch.",
+        poster: eventPoster1,
+        posterAlt: "Cosine of Truth workshop poster"
+      },
+      {
+        number: "02",
+        category: "_workshop",
+        title: "CNTRL + DESIGN",
+        description: "Hands-on design session focused on mastering Figma workflows from scratch.",
+        poster: eventPoster2,
+        posterAlt: "CNTRL + DESIGN workshop poster"
+      },
+      {
+        number: "03",
+        category: "_workshop",
+        title: "LLAMA ON THE LOOSE",
+        description: "Hands-on session to run your own AI models locally on your machine using Ollama.",
+        poster: eventPoster3,
+        posterAlt: "Llama on the Loose workshop poster"
+      }
     ]
   },
 
