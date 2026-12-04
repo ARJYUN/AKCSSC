@@ -409,6 +409,20 @@ export function useAnimeEffects() {
       });
     }, 0.12);
 
+    io('.sch-card', (e, i) => {
+      anime({
+        targets: e,
+        opacity: [0, 1],
+        translateY: [44, 0],
+        duration: 850,
+        delay: i * 110,
+        easing: 'easeOutExpo',
+        complete: () => {
+          e.style.transform = '';
+        }
+      });
+    }, 0.12);
+
     /* Gallery entrance */
     const gx = $('.gx')[0];
     const gps = $('.gp');

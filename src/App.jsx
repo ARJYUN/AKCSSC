@@ -7,6 +7,7 @@ import Akcssc2025 from './components/Akcssc2025';
 import Chapter from './components/Chapter';
 import Host from './components/Host';
 import Events from './components/Events';
+import Schedule from './components/Schedule';
 import Tickets from './components/Tickets';
 import PoweredBy from './components/PoweredBy';
 import Gallery from './components/Gallery';
@@ -28,6 +29,7 @@ export default function App() {
         <Chapter data={siteContent.chapter} />
         <Host data={siteContent.host} />
         <Events data={siteContent.events} />
+        <Schedule data={siteContent.schedule} />
         <Tickets data={siteContent.tickets} />
         <PoweredBy data={siteContent.poweredBy} />
         <Gallery data={siteContent.gallery} />

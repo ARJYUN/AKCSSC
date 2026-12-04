@@ -172,6 +172,48 @@ export const siteContent = {
     ]
   },
 
+  schedule: {
+    tag: "_schedule",
+    heading: "Schedule",
+    days: [
+      {
+        id: "day-01",
+        dayCode: "_day.01",
+        date: "20 DEC",
+        theme: "Explore",
+        sessions: [
+          { time: "01", title: "Registration" },
+          { time: "02", title: "Inaugration" },
+          { time: "03", title: "Ice Breaker" },
+          { time: "04", title: "Music Band" }
+        ]
+      },
+      {
+        id: "day-02",
+        dayCode: "_day.02",
+        date: "21 DEC",
+        theme: "Elevate",
+        sessions: [
+          { time: "01", title: "Workshop Phase I" },
+          { time: "02", title: "Workshop Phase II" },
+          { time: "03", title: "Industrial Visit" },
+          { time: "04", title: "Camp Fire" }
+        ]
+      },
+      {
+        id: "day-03",
+        dayCode: "_day.03",
+        date: "22 DEC",
+        theme: "Endure",
+        sessions: [
+          { time: "01", title: "Adventure Trek" },
+          { time: "02", title: "Panel Discussion" },
+          { time: "03", title: "Closing Ceremony" }
+        ]
+      }
+    ]
+  },
+
   tickets: {
     tag: "_tickets",
     heading: "Tickets",
