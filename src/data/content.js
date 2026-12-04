@@ -118,7 +118,8 @@ export const siteContent = {
     heading: "Tickets",
     includesHeading: "Includes:-",
     includes: [
-      "Workshops and Panel Discussion",
+      "Workshops",
+      "Panel Discussion",
       "Goodies",
       "Food and Refreshments",
       "Networking Opportunity",
