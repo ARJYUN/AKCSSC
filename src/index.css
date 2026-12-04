@@ -1093,11 +1093,84 @@ section.pad.sched-sec {
     padding: 20px 0 140px
 }
 
+.sch-stage {
+    position: relative
+}
+
+.sch-curve {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible
+}
+
+.sch-track-base {
+    stroke: rgba(255, 79, 94, .22);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6
+}
+
+.sch-track-glow {
+    stroke: var(--coral);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px rgba(255, 79, 94, .4))
+}
+
 .sch-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    align-items: stretch
+    align-items: start
+}
+
+.sch-stop {
+    position: relative;
+    display: flex;
+    flex-direction: column
+}
+
+.sch-stop:nth-child(2) {
+    margin-top: 52px
+}
+
+.sch-stop:nth-child(3) {
+    margin-top: 12px
+}
+
+.sch-pin {
+    position: relative;
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: #141414;
+    border: 3px solid var(--coral);
+    box-shadow: 0 0 0 5px rgba(255, 79, 94, .14);
+    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease
+}
+
+.sch-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    height: 19px;
+    background: linear-gradient(180deg, var(--coral), rgba(255, 79, 94, .3))
+}
+
+.sch-stop:hover .sch-pin {
+    background: var(--coral);
+    transform: scale(1.18);
+    box-shadow: 0 0 0 7px rgba(255, 79, 94, .22)
 }
 
 .sch-card {
@@ -1113,7 +1186,7 @@ section.pad.sched-sec {
     transition: border-color .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1)
 }
 
-.sch-card:hover {
+.sch-stop:hover .sch-card {
     border-color: rgba(255, 79, 94, .48);
     transform: translateY(-4px)
 }
@@ -1820,7 +1893,39 @@ footer li a:hover {
 
     .sch-grid {
         grid-template-columns: 1fr;
-        gap: 14px
+        gap: 16px;
+        padding-left: 38px
+    }
+
+    .sch-stop:nth-child(2),
+    .sch-stop:nth-child(3) {
+        margin-top: 0
+    }
+
+    .sch-pin {
+        position: absolute;
+        left: -26px;
+        top: 24px;
+        margin-bottom: 0;
+        width: 14px;
+        height: 14px
+    }
+
+    .sch-stop:nth-child(2) .sch-pin {
+        left: -38px
+    }
+
+    .sch-pin::after {
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 13px;
+        height: 1.5px;
+        background: linear-gradient(90deg, var(--coral), rgba(255, 79, 94, .35))
+    }
+
+    .sch-stop:nth-child(2) .sch-pin::after {
+        width: 25px
     }
 
     .sch-card {
