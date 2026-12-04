@@ -125,6 +125,13 @@ export const siteContent = {
         category: "_workshop",
         title: "COSINE OF TRUTH",
         description: "Hands-on session to build a Retrieval-Augmented Generation (RAG) system from scratch.",
+        details: "Dive into Retrieval-Augmented Generation at AKCSSC 2026 in this guided workshop where you learn how embeddings, vector similarity, and language models work together to build a complete RAG pipeline from the ground up.",
+        modalSpeakers: [
+          {
+            name: "Gregory Kurien",
+            role: "Program Coordinator, GSAC, IEEE CS Kerala Chapter"
+          }
+        ],
         poster: eventPoster1,
         posterAlt: "Cosine of Truth workshop poster"
       },
@@ -133,6 +140,13 @@ export const siteContent = {
         category: "_workshop",
         title: "CNTRL + DESIGN",
         description: "Hands-on design session focused on mastering Figma workflows from scratch.",
+        details: "An interactive design workshop tailored for creators and developers to master Figma from scratch — covering layout grids, reusable components, interface systems, and modern prototyping workflows.",
+        modalSpeakers: [
+          {
+            name: "Sameen Sardar S",
+            role: "CMO & Co-Founder, Tenztro Pvt Ltd."
+          }
+        ],
         poster: eventPoster2,
         posterAlt: "CNTRL + DESIGN workshop poster"
       },
@@ -141,6 +155,17 @@ export const siteContent = {
         category: "_workshop",
         title: "LLAMA ON THE LOOSE",
         description: "Hands-on session to run your own AI models locally on your machine using Ollama.",
+        details: "Explore private, offline generative AI by setting up and running open-weight language models directly on your own hardware using Ollama — zero cloud dependency required.",
+        modalSpeakers: [
+          {
+            name: "Vaishakh Suresh",
+            role: "SDE, Mygate"
+          },
+          {
+            name: "Viswanatha Kartha V",
+            role: "SDE, IBM"
+          }
+        ],
         poster: eventPoster3,
         posterAlt: "Llama on the Loose workshop poster"
       }
