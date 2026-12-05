@@ -223,6 +223,7 @@ export const siteContent = {
       "Panel Discussion",
       "Goodies",
       "Food and Refreshments",
+      "Accomodation",
       "Networking Opportunity",
       "Culturals",
       "Trekking"
