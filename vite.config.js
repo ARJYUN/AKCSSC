@@ -17,13 +17,13 @@ function seoMetaPlugin() {
     name: 'seo-meta-url',
     transformIndexHtml(html) {
       if (!siteUrl) return html;
-      const imageUrl = `${siteUrl}/meta.jpg`;
+      const imageUrl = `${siteUrl}/m.jpg`;
       const secureTag = siteUrl.startsWith('https://')
         ? `\n  <meta property="og:image:secure_url" content="${imageUrl}" />`
         : '';
       return html
-        .replace(/content="\/meta\.jpg"/g, `content="${imageUrl}"`)
-        .replace(/"\/meta\.jpg"/g, `"${imageUrl}"`)
+        .replace(/content="\/m\.jpg"/g, `content="${imageUrl}"`)
+        .replace(/"\/m\.jpg"/g, `"${imageUrl}"`)
         .replace(/(<meta property="og:image"[^>]*\/>)/, `$1${secureTag}`)
         .replace(
           '</head>',
