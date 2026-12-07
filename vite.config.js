@@ -2,11 +2,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 function resolveSiteUrl() {
-  const explicit = process.env.VITE_SITE_URL || process.env.URL || process.env.CF_PAGES_URL || '';
+  const explicit =
+    process.env.VITE_SITE_URL ||
+    process.env.URL ||
+    process.env.CF_PAGES_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    '';
   if (explicit) return explicit.replace(/\/+$/, '');
-  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '';
-  if (vercelHost) {
-    return (vercelHost.startsWith('http') ? vercelHost : `https://${vercelHost}`).replace(/\/+$/, '');
+  const host =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    process.env.VERCEL_URL ||
+    process.env.RAILWAY_PUBLIC_DOMAIN ||
+    '';
+  if (host) {
+    return (host.startsWith('http') ? host : `https://${host}`).replace(/\/+$/, '');
   }
   return '';
 }
